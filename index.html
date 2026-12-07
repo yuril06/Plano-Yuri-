@@ -1,4 +1,5 @@
 <title>Hoje — Yuri</title>
+<title>Hoje — Yuri</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,6 +107,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outli
 .rest .word{font-family:var(--display);font-weight:900;font-size:clamp(56px,18vw,84px);line-height:.8;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px var(--muted);letter-spacing:.01em}
 .rest p{margin:0;color:var(--muted);max-width:40ch}
 .rest .next{color:var(--ink)}
+.rest.long .word{font-size:clamp(40px,13vw,64px)}
 .rest .next b{color:var(--accent);font-weight:600}
 
 /* checkbox */
@@ -432,7 +434,7 @@ function renderPlan(){
  h+=`<section><div class="sh"><h3>Semanas</h3><span class="aside">km planejados</span></div><div class="weeks">`;
  for(let n=1;n<=NWEEKS;n++){const days=weekDays(n),[t,dn]=W[n-1];
   const longR=days.map(k=>RUNS[k]).find(r=>r&&(r[0]==='longao'||r[0]==='prova'));
-  const tag=n===NWEEKS?'Prova':n===4?'Descarga':longR?'Longão '+kmFmt(longR[1])+' km':'';
+  const tag=n===NWEEKS?'Prova':longR?(/descarga/i.test(longR[3]||'')?'Descarga · ':'')+'Longão '+kmFmt(longR[1])+' km':'';
   h+=`<button class="wk ${n===curW?'cur':''} ${n===NWEEKS?'race':''}" data-w="${n}"><span class="wk-n">${pad(n)}</span><span class="wk-body"><span class="wk-top"><span>${fmtD(days[0])} – ${fmtD(days[6])} · ${tag}</span><span class="mono">${kmFmt(r1(dn))}/${kmFmt(r1(t))}</span></span><span class="wkbar"><s style="width:${t/maxW*100}%"></s><i style="width:${dn/maxW*100}%"></i></span></span></button>`;}
  h+='</div></section>';
  h+=exportSection();
@@ -482,7 +484,7 @@ function hero(k,p){
    <div class="stub"><button class="item go" role="checkbox" aria-checked="${on}" data-k="run">${BOX}${on?'Corrida feita':'Marcar como feita'}</button></div></article>`;}
  const nx=RUNS[addDays(k,1)];
  const tomorrow=nx?(nx[0]==='longao'?`Amanhã: <b>longão de ${kmFmt(nx[1])} km</b>.`:nx[0]==='prova'?'Amanhã: <b>prova</b>.':`Amanhã: <b>${kmFmt(nx[1])} km</b> ${nx[0]==='leve'?'leve':'de qualidade'}.`):'';
- return `<article class="rest"><span class="lbl">${p.along?'Descanso':'Sem corrida'}</span><span class="word">${p.along?'Recupera':'Folga'}</span>
+ return `<article class="rest${p.along?' long':''}"><span class="lbl">${p.along?'Descanso':'Sem corrida'}</span><span class="word">${p.along?'Recupera':'Folga'}</span>
   <p>${p.along?'Alonga e pula a refeição do acordar.':'Dia livre de corrida. Se quiser, cardio leve de 30 a 40 min: bike ergométrica, caminhada ou escada, só pra soltar. Sem forçar.'}</p>${tomorrow?`<p class="next">${tomorrow}</p>`:''}
   ${p.along?`<button class="item tog" role="checkbox" aria-checked="${isOn('along')}" data-k="along">${BOX}<span class="it"><span class="t">Alongamento</span><span class="d">10–15 min · quadril e posterior</span></span></button>`:''}</article>`;
 }
