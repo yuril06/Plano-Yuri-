@@ -256,7 +256,7 @@ footer{display:flex;justify-content:center}
 
 <script>
 (function(){
-const START='2026-11-09', END='2027-01-02', WEEK0='2026-11-09';
+const START='2026-11-09', END='2027-01-16', WEEK0='2026-11-09';
 const GYM_ON=true; // muda pra true quando voltar pra academia
 const DOW=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const DOWS=['D','S','T','Q','Q','S','S'];
@@ -265,10 +265,12 @@ const MON=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','de
 const RUNS={
  '2026-11-09':['leve',4],'2026-11-12':['qual',5,'1 km repetições','Na esteira. Aquece 10 min trotando e faz os tiros pelo esforço: a perna ainda pode estar pesada do Inferior A. Amanhã tem tiro de novo, então não vai até o limite.'],'2026-11-13':['qual',4,'Tiros de 300 m'],
  '2026-11-16':['leve',5],'2026-11-18':['qual',5,'Treino intervalado por km','Esteira, incline 1%. 1 km aquecendo a 9,5 km/h. Depois 3 tiros de 1 km a 12,5 km/h (4:48/km), com 200 m a 8 km/h entre eles. Fecha com 600 m a 9 km/h. Forte mas controlado: a perna ainda pode estar pesada de ontem, então se precisar aceita 5:00/km.'],'2026-11-21':['longao',7,'','Leve do começo ao fim, a 9,5 a 10 km/h (6:00 a 6:20/km). Tem que dar pra conversar. Se for na rua, deixa o Strava gravando.'],
- '2026-11-30':['leve',5,'','Leve de verdade, a 9 a 9,5 km/h (6:20 a 6:40/km), dá pra conversar. Se a perna estiver pesada, encurta.'],'2026-12-07':['leve',5],'2026-12-09':['qual',5,'Repetições a cada 1,5 km','Na rua, de manhã, antes do dia de braço. 1 km aquecendo a 6:15/km. Depois 2 repetições de 1,5 km a 5:00 a 5:05/km (esforço 7 de 10, não passa de 4:55), com 400 m trotando bem leve entre elas. Fecha com 600 m soltinho. Se o quadríceps estiver muito dolorido, faz só 1 repetição.'],'2026-12-11':['leve',4,'','Leve curtinha, de manhã, pra soltar. A perna do Inferior B de ontem pode estar pesada: vai bem devagar, a 9 a 9,5 km/h (6:20 a 6:40/km), dá pra conversar. Amanhã tem longão, então não força.'],'2026-12-12':['longao',8,'','Longão leve de verdade, a 9,5 a 10 km/h (6:00 a 6:20/km). Tem que dar pra conversar. Segura a saída: nada de 4:36 no primeiro km. Strava gravando.'],
- '2026-12-14':['leve',5],'2026-12-16':['qual',5,'500 m contínuos'],'2026-12-18':['leve',4,'','Leve curtinha, de manhã, pra soltar. A perna do Inferior B de ontem pode estar pesada: vai bem devagar, a 9 a 9,5 km/h (6:20 a 6:40/km), dá pra conversar. Amanhã tem longão, então não força.'],'2026-12-19':['longao',6,'','Semana de descarga: leve e solto.'],
- '2026-12-21':['leve',6],'2026-12-23':['qual',6,'Treino de ritmo 2-1-1'],'2026-12-25':['leve',4,'','Leve curtinha, de manhã, pra soltar. A perna do Inferior B de ontem pode estar pesada: vai bem devagar, a 9 a 9,5 km/h (6:20 a 6:40/km), dá pra conversar. Amanhã tem longão, então não força.'],'2026-12-26':['longao',8],
- '2026-12-29':['qual',6,'Prática de ritmo para o dia da prova'],'2026-12-30':['leve',4,'','Polimento: solto e curto.'],'2027-01-02':['prova',8,'Prova de 8 km','A distância de corrida do Hyrox. Aquece 10 min trotando, larga controlado e acelera no fim.']
+ '2026-11-30':['leve',5,'','Leve de verdade, a 9 a 9,5 km/h (6:20 a 6:40/km), dá pra conversar. Se a perna estiver pesada, encurta.'],'2026-12-07':['qual',5,'Repetições a cada 1,5 km','Na rua, de manhã, antes do dia de braço. 1 km aquecendo a 6:15/km. Depois 2 repetições de 1,5 km a 5:00 a 5:05/km (esforço 7 de 10, não passa de 4:55), com 400 m trotando bem leve entre elas. Fecha com 600 m soltinho. Se o quadríceps estiver muito dolorido, faz só 1 repetição.'],'2026-12-09':['qual',5.9,'200 m repetições','1,5 km aquecendo a 6:20/km. Depois 10 repetições de 200 m rápidas, uns 50 a 55 s cada (esforço 7 a 8, não é sprint), com 200 m andando ou trotando bem leve entre elas. Fecha com 400 m soltinho. Se a perna estiver pesada, faz só 6 a 8 repetições.'],'2026-12-12':['longao',8,'','Longão leve de verdade, a 9,5 a 10 km/h (6:00 a 6:20/km). Tem que dar pra conversar. Segura a saída: nada de 4:36 no primeiro km. Strava gravando.'],
+ '2026-12-14':['qual',5,'500 m contínuos'],'2026-12-16':['qual',5,'400 m repetições'],'2026-12-18':['leve',5,'','Leve curtinha, de manhã, pra soltar. Vai bem devagar, a 9 a 9,5 km/h (6:20 a 6:40/km), dá pra conversar. Amanhã tem longão, então não força.'],'2026-12-19':['longao',6,'','Semana de descarga: leve e solto.'],
+ '2026-12-21':['qual',6,'Treino de ritmo 2-1-1'],'2026-12-23':['qual',6,'Drop down'],'2026-12-25':['leve',6,'','Leve curtinha, de manhã, pra soltar. Vai bem devagar, a 9 a 9,5 km/h (6:20 a 6:40/km), dá pra conversar. Amanhã tem longão, então não força.'],'2026-12-26':['longao',8],
+ '2026-12-28':['qual',7,'Drop set com repetições'],'2026-12-30':['qual',6,'Treino intervalado de 1 km'],'2027-01-01':['leve',6,'','Leve curtinha, de manhã, pra soltar. Vai bem devagar, a 9 a 9,5 km/h (6:20 a 6:40/km), dá pra conversar. Amanhã tem longão, então não força.'],'2027-01-02':['longao',10,'','Primeiro de 10 km: leve do começo ao fim, 6:00 a 6:20/km. Strava gravando.'],
+ '2027-01-04':['qual',7,'Corrida progressiva'],'2027-01-06':['qual',7.1,'Intervalos de 200 m'],'2027-01-08':['leve',6,'','Leve curtinha, de manhã, pra soltar. Vai bem devagar, a 9 a 9,5 km/h (6:20 a 6:40/km), dá pra conversar. Amanhã tem longão, então não força.'],'2027-01-09':['longao',8],
+ '2027-01-12':['qual',6,'Prática de ritmo para o dia da prova'],'2027-01-13':['leve',4,'','Polimento: solto e curto.'],'2027-01-16':['prova',8,'Prova de 8 km','A distância de corrida do Hyrox. Aquece 10 min trotando, larga controlado e acelera no fim.']
 };
 
 const GYM_V3_FROM='2026-11-20';
@@ -290,7 +292,7 @@ const GYM_V3={braco:['Peito, braços e ombros','volume',[['Supino inclinado com 
 const GYM_V3_UNTIL='2026-12-02';
 const GYM_NEW_FROM='2026-11-17';
 const BIKE={}; // cardio extra por data
-const BIKE_FROM='2026-12-07',BIKE_UNTIL='2026-12-31';
+const BIKE_FROM='2026-12-07',BIKE_UNTIL='2027-01-14';
 const BIKE_TXT='Bike ergométrica, caminhada ou escada · 30 a 40 min, bem leve, dá pra conversar';
 const BIKE_TXT_GYM='Bike ergométrica, caminhada ou escada · 20 a 30 min depois da academia, bem leve: a perna já trabalhou';
 const CORE_DOW=[2,4,6]; // core: dias de perna (ter, qui) + sábado
@@ -348,8 +350,8 @@ const fromKey=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(Date.UT
 const addDays=(k,n)=>{const d=fromKey(k);d.setUTCDate(d.getUTCDate()+n);return toKey(d);};
 const localToday=()=>{const n=new Date();return n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate());};
 const weekNum=k=>Math.max(1,1+Math.floor((fromKey(k)-fromKey(WEEK0))/(7*864e5)));
-const NWEEKS=8;
-const PROG0='2026-12-07',NPROG=4; // desafio reiniciado em 07/12: 4 semanas até a prova
+const NWEEKS=10;
+const PROG0='2026-12-07',NPROG=6; // desafio reiniciado em 07/12: 6 semanas até a prova (16/01)
 const progW=k=>k>=PROG0?1+Math.floor((fromKey(k)-fromKey(PROG0))/(7*864e5)):0;
 const DOW3=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const MONF=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
@@ -395,7 +397,7 @@ const pc=(a,b)=>b?Math.round(a/b*100):0;
 const r1=n=>Math.round(n*10)/10;
 
 const GOALS=[
- ['2027-01-02','Prova de 8 km','Fim do desafio de 4 semanas',false],
+ ['2027-01-16','Prova de 8 km','Fim do desafio de 6 semanas',false],
  ['2027-03-28','New Balance 15K SP','15 km · Pacaembu · data prevista',true],
  ['2027-05-08','HYROX São Paulo','8 × 1 km + 8 estações · 8 ou 9 mai',false],
  ['2027-07-25','Meia da Nike · SP City','21 km · plano de corrida de 4 abr a 25 jul',false]
@@ -456,7 +458,7 @@ function renderPlan(){
  });
  const curW=TODAY<START?0:TODAY>END?NWEEKS:weekNum(TODAY);
  const daysLeft=Math.max(0,Math.round((fromKey(END)-fromKey(TODAY))/864e5));
- let h=`<div class="phead"><span class="lbl">Prova de 8 km · 2 jan · faltam ${daysLeft} dias</span>
+ let h=`<div class="phead"><span class="lbl">Prova de 8 km · 16 jan · faltam ${daysLeft} dias</span>
   <div class="big">${kmFmt(r1(kmD))}<small>/ ${kmFmt(r1(kmT))} km</small></div>
   <div class="lane"><i style="width:${pc(kmD,kmT)}%"></i></div></div>`;
  const nextG=GOALS.find(g=>g[0]>=TODAY);
