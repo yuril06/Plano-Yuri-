@@ -349,6 +349,8 @@ const addDays=(k,n)=>{const d=fromKey(k);d.setUTCDate(d.getUTCDate()+n);return t
 const localToday=()=>{const n=new Date();return n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate());};
 const weekNum=k=>Math.max(1,1+Math.floor((fromKey(k)-fromKey(WEEK0))/(7*864e5)));
 const NWEEKS=8;
+const PROG0='2026-12-07',NPROG=4; // desafio reiniciado em 07/12: 4 semanas até a prova
+const progW=k=>k>=PROG0?1+Math.floor((fromKey(k)-fromKey(PROG0))/(7*864e5)):0;
 const DOW3=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const MONF=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const kmFmt=n=>String(n).replace('.',',');
@@ -393,7 +395,7 @@ const pc=(a,b)=>b?Math.round(a/b*100):0;
 const r1=n=>Math.round(n*10)/10;
 
 const GOALS=[
- ['2027-01-02','Prova de 8 km','Fim do plano de 8 semanas',false],
+ ['2027-01-02','Prova de 8 km','Fim do desafio de 4 semanas',false],
  ['2027-03-28','New Balance 15K SP','15 km · Pacaembu · data prevista',true],
  ['2027-05-08','HYROX São Paulo','8 × 1 km + 8 estações · 8 ou 9 mai',false],
  ['2027-07-25','Meia da Nike · SP City','21 km · plano de corrida de 4 abr a 25 jul',false]
@@ -407,7 +409,7 @@ function buildReport(n){
  const TN={leve:'leve',qual:'qualidade',longao:'longao',prova:'prova'};
  for(let k=from;k<=end;k=addDays(k,1)){
   const p=plan(k);if(!p)continue;const s=state[k]||{},d=fromKey(k);
-  L.push(DOW3[d.getUTCDay()]+' '+fmtD(k)+' · semana '+weekNum(k));
+  L.push(DOW3[d.getUTCDay()]+' '+fmtD(k)+' · '+(progW(k)?'semana '+progW(k)+'/'+NPROG:'base'));
   if(p.run){const [t,km,name]=p.run;L.push('  Corrida: '+TN[t]+' '+kmFmt(km)+' km'+(name?' · '+name:'')+' → '+(s.run?'feita':'nao marcada'));}
   else L.push('  Corrida: sem corrida');
   if(p.gym){const unit=p.casa?'reps':'kg';L.push('  Academia: '+p.gym[0]);
@@ -446,7 +448,7 @@ function doExport(kind,btn){
 function renderPlan(){
  const all=[];for(let k=START;k<=END;k=addDays(k,1))all.push(k);
  let kmT=0,kmD=0,runT=0,runD=0,gymT=0,gymD=0,mealT=0,mealD=0,full=0,past=0;
- all.forEach(k=>{const p=plan(k),s=state[k]||{};const r=RUNS[k];
+ all.forEach(k=>{if(k<PROG0)return;const p=plan(k),s=state[k]||{};const r=RUNS[k];
   if(r){kmT+=r[1];runT++;if(s.run){kmD+=r[1];runD++;}}
   if(p.gym){gymT++;if(p.gym[2].every((_,i)=>s['g'+i]))gymD++;}
   p.meals.forEach(m=>{if(k<=TODAY){mealT++;if(s[m[0]])mealD++;}});
@@ -474,7 +476,7 @@ function renderPlan(){
  for(let n=1;n<=NWEEKS;n++){const days=weekDays(n),[t,dn]=W[n-1];
   const longR=days.map(k=>RUNS[k]).find(r=>r&&(r[0]==='longao'||r[0]==='prova'));
   const tag=n===NWEEKS?'Prova':longR?(/descarga/i.test(longR[3]||'')?'Descarga · ':'')+'Longão '+kmFmt(longR[1])+' km':'';
-  h+=`<button class="wk ${n===curW?'cur':''} ${n===NWEEKS?'race':''}" data-w="${n}"><span class="wk-n">${pad(n)}</span><span class="wk-body"><span class="wk-top"><span>${fmtD(days[0])} – ${fmtD(days[6])} · ${tag}</span><span class="mono">${kmFmt(r1(dn))}/${kmFmt(r1(t))}</span></span><span class="wkbar"><s style="width:${t/maxW*100}%"></s><i style="width:${dn/maxW*100}%"></i></span></span></button>`;}
+  h+=`<button class="wk ${n===curW?'cur':''} ${n===NWEEKS?'race':''}" data-w="${n}"><span class="wk-n">${n<=NWEEKS-NPROG?'B'+n:pad(n-(NWEEKS-NPROG))}</span><span class="wk-body"><span class="wk-top"><span>${fmtD(days[0])} – ${fmtD(days[6])} · ${tag}</span><span class="mono">${kmFmt(r1(dn))}/${kmFmt(r1(t))}</span></span><span class="wkbar"><s style="width:${t/maxW*100}%"></s><i style="width:${dn/maxW*100}%"></i></span></span></button>`;}
  h+='</div></section>';
  h+=exportSection();
  document.getElementById('main').innerHTML=h;
@@ -515,7 +517,7 @@ const TYPE={leve:['Corrida leve',false,'Ritmo de conversa. No fim, 4–6 acelera
  prova:['Dia de prova',true,'']};
 function hero(k,p){
  if(p.run){const [t,km,name,desc]=p.run;const [label,hot,def]=TYPE[t];const on=isOn('run');
-  return `<article class="bib ${hot?'hot':''}"><div class="bib-top"><span>${label}</span><span>Semana ${weekNum(k)}</span></div>
+  return `<article class="bib ${hot?'hot':''}"><div class="bib-top"><span>${label}</span><span>${progW(k)?'Semana '+progW(k):'Base'}</span></div>
    <span class="pin a"></span><span class="pin b"></span>
    <div class="bib-num"><span class="n">${kmFmt(km)}</span><span class="u">KM</span></div>
    <div class="bib-name">${name?`<h2>${esc(name)}</h2>`:''}<p>${esc(desc||def)}</p></div>
@@ -531,7 +533,7 @@ function render(){
  if(view==='plan'){renderPlan();return;}
  const d=fromKey(sel),dow=d.getUTCDay();
  document.getElementById('title').innerHTML=DOW3[dow]+' <span>'+d.getUTCDate()+'</span>';
- document.getElementById('eyebrow').textContent=MONF[d.getUTCMonth()]+' · Semana '+weekNum(sel)+'/'+NWEEKS;
+ document.getElementById('eyebrow').textContent=MONF[d.getUTCMonth()]+' · '+(progW(sel)?'Semana '+progW(sel)+'/'+NPROG:'Base');
  document.getElementById('todayBtn').hidden=(sel===TODAY)||TODAY<START||TODAY>END;
  document.getElementById('prev').disabled=sel<=START;
  document.getElementById('next').disabled=sel>=END;
