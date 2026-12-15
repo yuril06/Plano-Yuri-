@@ -311,6 +311,7 @@ const GYM_V3={braco:['Peito, braços e ombros','volume',[['Supino inclinado com 
 const GYM_V3_UNTIL='2026-12-02';
 const GYM_NEW_FROM='2026-11-17';
 const BIKE={}; // cardio extra por data
+const DOCE_FROM='2026-12-15',DOCE_FREE='2026-12-25'; // desafio sem açúcar e sem chocolate; Natal liberado
 const BIKE_FROM='2026-12-07',BIKE_UNTIL='2027-01-21';
 const BIKE_TXT='Bike ergométrica, caminhada ou escada · 30 a 40 min, bem leve, dá pra conversar';
 const BIKE_TXT_GYM='Bike ergométrica, caminhada ou escada · 20 a 30 min depois da academia, bem leve: a perna já trabalhou';
@@ -399,6 +400,7 @@ function plan(k){
  if(bk){blocks.bike=bk;items.push('bike');}
  if(dow===0&&!r){blocks.along=true;items.push('along');}
  blocks.meals=meals(r&&(r[0]==='longao'||r[0]==='prova')?'long':(dow===0&&!r?'rest':(gk?'gym':'normal')),k);blocks.meals.forEach(m=>items.push(m[0]));
+ if(k>=DOCE_FROM){if(k===DOCE_FREE)blocks.doceFree=true;else{blocks.doce=Math.round((fromKey(k)-fromKey(DOCE_FROM))/864e5)+1-(k>DOCE_FREE?1:0);items.push('doce');}}
  items.push('creatina','agua');
  blocks.items=items;
  return blocks;
@@ -441,7 +443,7 @@ function buildReport(n){
   const md=p.meals.filter(m=>s[m[0]]).length;
   const pr=p.meals.reduce((a,m)=>a+(s[m[0]]&&m[2]?parseInt(m[2]):0),0),pt=p.meals.reduce((a,m)=>a+(m[2]?parseInt(m[2]):0),0);
   L.push('  Refeicoes: '+md+'/'+p.meals.length+' · proteina marcada '+pr+' de '+pt+' g');
-  L.push('  Creatina: '+(s.creatina?'sim':'nao')+' · Agua: '+(s.agua?'sim':'nao'));
+  L.push('  Creatina: '+(s.creatina?'sim':'nao')+' · Agua: '+(s.agua?'sim':'nao')+(p.doce?' · Sem acucar/chocolate: '+(s.doce?'sim':'nao'):''));
   L.push('');
  }
  L.push('Peso hoje: ___ kg');
@@ -589,7 +591,7 @@ function render(){
  h+=`</div><details><summary>Proteína por porção</summary><div class="swap"><span>100 g de carne ou frango</span><span class="mono">30 g</span><span>1 copo de leite</span><span class="mono">8 g</span><span>30 g de leite em pó</span><span class="mono">8 g</span><span>1 ovo</span><span class="mono">6 g</span><span>1 fatia de queijo</span><span class="mono">5 g</span></div></details></section>`;
  h+=`<section><div class="sh"><h3>Todo dia</h3></div><div class="daily">
   <button class="item tog" role="checkbox" aria-checked="${isOn('creatina')}" data-k="creatina">${BOX}<span class="it"><span class="t">Creatina</span><span class="d">3–5 g</span></span></button>
-  <button class="item tog" role="checkbox" aria-checked="${isOn('agua')}" data-k="agua">${BOX}<span class="it"><span class="t">Água</span><span class="d">3 litros</span></span></button></div></section>`;
+  <button class="item tog" role="checkbox" aria-checked="${isOn('agua')}" data-k="agua">${BOX}<span class="it"><span class="t">Água</span><span class="d">3 litros</span></span></button>${p.doce?`<button class="item tog" role="checkbox" aria-checked="${isOn('doce')}" data-k="doce">${BOX}<span class="it"><span class="t">Sem açúcar e chocolate</span><span class="d">desafio · dia ${p.doce}</span></span></button>`:''}${p.doceFree?`<div class="item tog" style="cursor:default"><span class="it"><span class="t">Natal: liberado</span><span class="d">só hoje · amanhã o desafio volta</span></span></div>`:''}</div></section>`;
  main.innerHTML=h;
 }
 
