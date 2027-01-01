@@ -318,7 +318,7 @@ footer{display:flex;justify-content:center}
 
 <script>
 (function(){
-const START='2027-01-01', END='2027-02-13', WEEK0='2026-12-28';
+const START='2027-01-02', END='2027-02-13', WEEK0='2026-12-28';
 const LOAD0='2026-11-09'; // cargas antigas continuam valendo como referência
 const GYM_ON=true; // muda pra true quando voltar pra academia
 const DOW=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
@@ -326,7 +326,7 @@ const DOWS=['D','S','T','Q','Q','S','S'];
 const MON=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 
 const RUNS={
- '2027-01-01':['longao',5,'Marco zero','A primeira do projeto. 1º km bem solto (6:20/km), do 2º ao 4º entre 5:50 e 6:10, e no último acelera só se estiver sobrando. Não é pra morrer: é pra ter o número de partida. Vai sem sol forte, com água, e grava no Strava.'],
+ '2027-01-02':['longao',5,'Marco zero','A primeira do projeto. 1º km bem solto (6:20/km), do 2º ao 4º entre 5:50 e 6:10, e no último acelera só se estiver sobrando. Não é pra morrer: é pra ter o número de partida. Vai sem sol forte, com água, e grava no Strava.'],
  '2027-01-03':['leve',4,'','Leve de verdade, 6:20 a 6:40/km, dá pra conversar. Só pra soltar depois da academia de ontem.'],
  '2027-01-04':['qual',5,'500 m contínuos'],
  '2027-01-06':['qual',5,'400 m repetições'],
@@ -373,7 +373,7 @@ const GYM_V3={braco:['Peito, braços e ombros','volume',[['Supino inclinado com 
 const GYM_V3_UNTIL='2026-12-02';
 const GYM_NEW_FROM='2026-11-17';
 const BIKE={}; // cardio extra por data
-const DOCE_FROM='2027-01-01'; // desafio sem açúcar e sem chocolate
+const DOCE_FROM='2027-01-02'; // desafio sem açúcar e sem chocolate
 const BIKE_FROM='2026-12-24',BIKE_UNTIL='2027-02-11';
 const BIKE_TXT='Bike ergométrica, caminhada ou escada · 30 a 40 min, bem leve, dá pra conversar';
 const BIKE_TXT_GYM='Bike ergométrica, caminhada ou escada · 20 a 30 min depois da academia, bem leve: a perna já trabalhou';
@@ -433,7 +433,7 @@ const addDays=(k,n)=>{const d=fromKey(k);d.setUTCDate(d.getUTCDate()+n);return t
 const localToday=()=>{const n=new Date();return n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate());};
 const weekNum=k=>Math.max(1,1+Math.floor((fromKey(k)-fromKey(WEEK0))/(7*864e5)));
 const NWEEKS=7;
-const PROG0='2026-12-28',NPROG=7; // projeto começa em 01/01/2027; prova de 8 km em 13/02
+const PROG0='2026-12-28',NPROG=7; // projeto começa em 02/01/2027; prova de 8 km em 13/02
 const progW=k=>k>=PROG0?1+Math.floor((fromKey(k)-fromKey(PROG0))/(7*864e5)):0;
 const DOW3=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const MONF=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
